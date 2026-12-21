@@ -134,6 +134,14 @@ arena chaos --matches 200 --workers 4
 docker compose --profile observability up -d   # Jaeger on :16686, Prometheus on :9090
 ```
 
+### Kamea
+
+Run `arena play kamea` for a two-seat match with the built-in random players.
+Each move uses the starting tile. Hold two printed colors on the far rank through
+a reply or reduce the opponent to one piece. Last Stand gives two remaining pieces
+eight-direction slides against three or more opponents. The replay shows each
+piece (W, B or .) and its tile (r straight, b diagonal, y leap, p prism).
+For a model, give a new roster entry a unique ID and set `prompt = "kamea/v1"`.
 ## With real models
 
 Add `ANTHROPIC_API_KEY` to `.env`, and give every tournament a `--budget`:

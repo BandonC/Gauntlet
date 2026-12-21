@@ -45,6 +45,17 @@ const RENDERERS = {
     );
   },
 
+  kamea(f, seats) {
+    const who = (i) => name(seats, i) + (i === 0 ? " (W)" : " (B)");
+    const status = f.reason
+      ? (f.winner == null ? "Draw" : who(f.winner) + " wins") + " · " + esc(f.reason)
+      : who(f.to_move) + " to move";
+    const stand = f.last_stand.length ? " · Last Stand: " + esc(f.last_stand.join(", ")) : "";
+    const board = esc(f.board).replace(/([WB.])([rbyp])/g,
+      (_, piece, tile) => `<span class="km-${tile}">${piece}${tile}</span>`);
+    return `<pre class="km-board">${board}</pre><p class="status">${status}${stand}</p>`;
+  },
+
   connect4(f, seats) {
     // Seat 0 plays X and moves first.
     const who = (sym) => `${name(seats, sym === "X" ? 0 : 1)} (${sym})`;
