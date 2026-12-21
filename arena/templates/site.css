@@ -467,3 +467,18 @@ tr.current td { background: color-mix(in srgb, var(--line) 60%, transparent); }
   .game { transition: none; }
   @keyframes reveal { from { opacity: 0; } }
 }
+
+/* Tile letters keep the replay readable without color. */
+body.g-kamea {
+  --tile-kamea: repeating-conic-gradient(#000 0 25%, transparent 0 50%);
+  --tile: var(--tile-kamea);
+  --wash-1: var(--o); --wash-2: var(--accent); --wash-3: var(--x);
+}
+.g-kamea { --g: var(--accent); }
+.banner.g-kamea::before { background: var(--tile-kamea) 0 0 / 36px 36px; opacity: .1; }
+.km-board { width: fit-content; margin: 1em auto; font: bold clamp(12px, 3vw, 22px)/1.8 monospace; }
+.km-board span { color: #152031; border-radius: 3px; }
+.km-r { background: #ffb8b1; }
+.km-b { background: #afdcff; }
+.km-y { background: #ffe19b; }
+.km-p { background: #dabaff; }

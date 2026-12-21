@@ -757,3 +757,13 @@ def test_a_page_with_no_stream_never_connects():
     data, _ = live_payload("")
     out = node(LIVE, {"data": data, "events": []})
     assert out["urls"] == [] and out["log"] == [["init", "2 / 2", ""]]
+
+
+def test_kamea_frames_show_the_board_and_escape_names():
+    from arena.games.kamea import Kamea
+
+    frames = random_game(Kamea(), 2, 4)
+    out = node(RENDER, {"game": "kamea", "seats": [EVIL, "b"], "frames": frames, "turns": []})
+    assert out["frames"][0].count('class="km-') == 50
+    assert EVIL not in out["frames"][0]
+    assert "wins" in out["frames"][-1] or "Draw" in out["frames"][-1]
